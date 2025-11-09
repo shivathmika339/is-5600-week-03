@@ -38,20 +38,17 @@ function respondJson(req, res) {
   });
 }
 
-/**
- * Responds with the input string in various formats
- */
-function respondEcho(req, res) {
-  const input = req.query.input || '';
-  res.setHeader('Content-Type', 'application/json');
-  res.end(
-    JSON.stringify({
-      normal: input,
-      shouty: input.toUpperCase(),
-      charCount: input.length,
-      backwards: input.split('').reverse().join(''),
-    })
-  );
+function respondEcho (req, res) {
+  // req.query is an object that contains the query parameters
+  const { input = '' } = req.query;
+
+  // here we make use of res.json to send a json response with less code
+  res.json({
+    normal: input,
+    shouty: input.toUpperCase(),
+    charCount: input.length,
+    backwards: input.split('').reverse().join(''),
+  });
 }
 
 /**
