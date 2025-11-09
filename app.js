@@ -30,12 +30,12 @@ function respondText(req, res) {
   res.end('hi');
 }
 
-/**
- * Responds with JSON
- */
 function respondJson(req, res) {
-  res.setHeader('Content-Type', 'application/json');
-  res.end(JSON.stringify({ text: 'hi', numbers: [1, 2, 3] }));
+  // express has a built in json method that will set the content type header
+  res.json({
+    text: 'hi',
+    numbers: [1, 2, 3],
+  });
 }
 
 /**
